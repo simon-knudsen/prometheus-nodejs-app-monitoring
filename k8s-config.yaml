@@ -15,13 +15,13 @@ spec:
         app: nodeapp
     spec:
       imagePullSecrets:
-      - name: my-registry-key
+        - name: my-registry-key
       containers:
-      - name: nodeapp
-        image: nanajanashia/demo-app:nodeapp
-        ports:
-        - containerPort: 3000
-        imagePullPolicy: Always  
+        - name: nodeapp
+          image: simonknudsen7/demo-app:nodeapp
+          ports:
+            - containerPort: 3000
+          imagePullPolicy: Always
 ---
 apiVersion: v1
 kind: Service
@@ -34,10 +34,10 @@ spec:
   selector:
     app: nodeapp
   ports:
-  - name: service
-    protocol: TCP
-    port: 3000
-    targetPort: 3000
+    - name: service
+      protocol: TCP
+      port: 3000
+      targetPort: 3000
 ---
 apiVersion: monitoring.coreos.com/v1
 kind: ServiceMonitor
@@ -48,12 +48,12 @@ metadata:
     app: nodeapp
 spec:
   endpoints:
-  - path: /metrics
-    port: service
-    targetPort: 3000
+    - path: /metrics
+      port: service
+      targetPort: 3000
   namespaceSelector:
     matchNames:
-    - default
+      - default
   selector:
     matchLabels:
       app: nodeapp
